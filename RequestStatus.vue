@@ -94,6 +94,7 @@ export default {
         phone: "Телефон",
         city: "Город",
         status: "Статус",
+        total: "Стоимость, ₽",
         booking_status: "Статус",
       },
     };

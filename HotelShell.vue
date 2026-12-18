@@ -40,6 +40,9 @@
           </div>
         </form>
       </div>
+      <div v-if="demo" class="small text-center bg-dark text-white py-1 px-2">
+        Учебный сайт отеля «Маяк». Вводите только вымышленные данные. Заявки видны в этой вкладке.
+      </div>
     </header>
 
     <main id="hotel-content"><RouterView /></main>
@@ -54,6 +57,7 @@ export default {
   name: "HotelShell",
   data() {
     return {
+      demo: import.meta.env.MODE === "pages",
       bookingCode: "",
       authenticated: hasSession(),
     };
@@ -78,6 +82,7 @@ export default {
   },
   methods: {
     sessionChanged(event) {
+      if (this.demo) return;
       if (event.key && !["hotel_token", "hotel_role"].includes(event.key)) return;
       this.authenticated = hasSession();
       if (this.$route.meta.requiresAuth || this.$route.path === "/login")

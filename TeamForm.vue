@@ -59,8 +59,8 @@
         />
       </div>
       <div class="mb-3">
-        <label for="photo">Фото</label>
-        <input id="photo" type="file" accept="image/*" class="form-control" @change="selectFile" />
+        <label v-if="!demo" for="photo">Фото</label>
+        <input v-if="!demo" id="photo" type="file" accept="image/*" class="form-control" @change="selectFile" />
       </div>
       <button class="btn btn-success mt-3" type="submit" :disabled="loading">
         {{ loading ? "Сохраняем…" : "Добавить" }}
@@ -75,6 +75,7 @@ export default {
   name: "AddManagerView",
   data() {
     return {
+      demo: import.meta.env.MODE === "pages",
       form: { surname: "", name: "", patronymic: "", login: "", password: "" },
       photo: null,
       loading: false,

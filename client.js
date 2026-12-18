@@ -94,6 +94,15 @@ export async function apiRequest(
   }
   if (query) url += "?" + new URLSearchParams(query);
   const authToken = token ?? getToken();
+  if (import.meta.env.MODE === "pages") {
+    const { demo } = await import("./pages-demo.js");
+    try {
+      return await demo(request.method, request.url, { id, query, body, token: authToken });
+    } catch (error) {
+      if (error.status === 401 && authToken && authToken === getToken()) handleUnauthorized();
+      throw error;
+    }
+  }
   const headers = { Accept: "application/json" };
   if (authToken) headers.Authorization = `Bearer ${authToken}`;
   let payload = body;

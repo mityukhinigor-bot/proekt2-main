@@ -5,6 +5,7 @@
         <h2>Вход</h2>
       </div>
 
+      <p v-if="demo" class="text-muted">Для проверки войдите как <b>admin</b> или <b>manager1</b> с паролем <b>demo</b>.</p>
       <form class="rounded-3" @submit.prevent="signIn">
         <div class="mb-3">
           <label for="login">Логин</label>
@@ -46,7 +47,7 @@ import { saveSession } from "./account.js";
 export default {
   name: "LoginView",
   data() {
-    return { login: "", password: "", loading: false, error: "" };
+    return { demo: import.meta.env.MODE === "pages", login: "", password: "", loading: false, error: "" };
   },
   methods: {
     async signIn() {
