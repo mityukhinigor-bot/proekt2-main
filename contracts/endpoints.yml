@@ -1,0 +1,86 @@
+items:
+  - info:
+      name: Аутентификация администрация
+    http:
+      method: POST
+      url: /login
+  - info:
+      name: Аутентификация менеджера
+    http:
+      method: POST
+      url: /login
+  - info:
+      name: Выход администратора
+    http:
+      method: GET
+      url: /logout
+  - info:
+      name: Выход менеджера
+    http:
+      method: GET
+      url: /logout
+  - info:
+      name: Просмотр заявки
+    http:
+      method: GET
+      url: /booking/:id
+  - info:
+      name: Просмотр одной категории номеров
+    http:
+      method: GET
+      url: /category/:id
+  - info:
+      name: Просмотр списка категорий номеров
+    http:
+      method: GET
+      url: /category
+  - info:
+      name: Сведения о стоимости проживания по датам
+    http:
+      method: GET
+      url: /calculation
+  - info:
+      name: Создание заявки на бронирование
+    http:
+      method: POST
+      url: /booking
+  - info:
+      name: Изменение статуса заявки
+    http:
+      method: PATCH
+      url: /booking/:id
+  - info:
+      name: Просмотр всех заявок
+    http:
+      method: GET
+      url: /booking
+  - info:
+      name: Добавление нового менеджера
+    http:
+      method: POST
+      url: /user
+  - info:
+      name: Просмотр списка менеджеров
+    http:
+      method: GET
+      url: /user
+  - info:
+      name: Увольнение менеджера
+    http:
+      method: GET
+      url: /user/:id/to-dismiss
+  - info:
+      name: Изменение прайса для категории
+    http:
+      method: PATCH
+      url: /price/:id
+  - info:
+      name: Просмотр списка прайсов
+    http:
+      method: GET
+      url: /price
+  - info:
+      name: Создание прайса для категории
+    http:
+      method: POST
+      url: /price

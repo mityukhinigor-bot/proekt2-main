@@ -1,0 +1,71 @@
+body, #app, .home-background {
+  min-height: 100vh;
+}
+
+.home-background {
+  display: flex;
+  flex-direction: column;
+  background: center / cover url("./exterior.jpg");
+}
+
+.home-background header {
+  background: linear-gradient(rgba(0, 0, 0, .8), rgba(0, 0, 0, .35));
+}
+
+.home-background main {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.home-form {
+  --bs-bg-opacity: .78;
+  width: min(100%, 48rem);
+}
+
+header .nav-link {
+  padding: .5rem .65rem;
+}
+
+header .input-group {
+  flex-wrap: nowrap;
+}
+
+.card-img-overlay {
+  bottom: auto;
+  pointer-events: none;
+}
+
+.card-img-overlay .btn-check:disabled + .btn {
+  color: #fff;
+  opacity: 1;
+}
+
+.card-img-overlay .btn {
+  pointer-events: auto;
+  background-color: #212529;
+}
+
+.card-img-overlay .btn:hover,
+.card-img-overlay .btn-check:checked + .btn {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.card-img-top {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.table .form-select { min-width: 9rem; }
+.table .form-control { min-width: 7rem; }
+.alert, .card, .badge, h2 { overflow-wrap: anywhere; }
+.badge { white-space: normal; }
+input, select, form, fieldset { min-width: 0; }
+
+@media (max-width: 767.98px) {
+  header .nav-link { padding: .4rem; }
+  header form { width: 100%; }
+  .container { max-width: 100%; }
+  input[type="date"] { min-height: 2.4rem; }
+}
